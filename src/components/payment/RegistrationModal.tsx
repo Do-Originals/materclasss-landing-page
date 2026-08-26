@@ -37,6 +37,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
@@ -134,6 +135,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
           email: formData.email,
           contact: formData.phone,
         },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         handler: async function (response: any) {
           try {
             const verifyRes = await fetch("/api/verify-payment", {
@@ -152,7 +154,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
             } else {
               alert("Payment verification failed.");
             }
-          } catch (err) {
+          } catch {
             alert("Payment verification error.");
           } finally {
             setIsSubmitting(false);
@@ -166,6 +168,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
         theme: { color: "#E6007A" },
       };
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const rzp = new (window as any).Razorpay(options);
       
       rzp.on("payment.failed", function () {
@@ -174,6 +177,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
       });
 
       rzp.open();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       console.error(err);
       alert("An unexpected error occurred. Please try again.");
@@ -206,6 +210,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
           
           <div className="mb-6 flex flex-col items-center text-center">
             <div className="p-1 rounded-full bg-white/5 mb-3 inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.jpg" alt="Logo" className="w-16 h-16 rounded-full object-cover shadow-[0_0_15px_rgba(230,0,122,0.3)] border border-brand-magenta/30" />
             </div>
             <h2 className="text-2xl font-bold font-heading text-white">Complete Registration</h2>
@@ -223,7 +228,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
               <div className="h-16 w-16 rounded-full bg-brand-magenta/20 flex items-center justify-center text-brand-magenta mb-2">
                 <CheckCircle2 className="h-10 w-10" />
               </div>
-              <h3 className="text-2xl font-bold text-white">You're Registered!</h3>
+              <h3 className="text-2xl font-bold text-white">You&apos;re Registered!</h3>
               <p className="text-white/70">Our team will contact you shortly to confirm your session.</p>
               <Button onClick={handleClose} className="mt-4 bg-brand-magenta text-white">Close</Button>
             </div>

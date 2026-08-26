@@ -3,7 +3,7 @@ import Razorpay from "razorpay";
 
 export const runtime = "nodejs";
 
-const WEBINAR_PRICE_PAISE = 499900; // Rs. 4999
+
 
 export async function POST(req: NextRequest) {
   try {
@@ -40,6 +40,7 @@ export async function POST(req: NextRequest) {
       amount: order.amount,
       currency: order.currency,
     });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     console.error("Error creating Razorpay order:", error);
     

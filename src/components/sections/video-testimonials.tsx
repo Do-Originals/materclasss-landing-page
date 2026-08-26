@@ -78,7 +78,7 @@ export function VideoTestimonials() {
             Real Stories, <span className="text-transparent bg-clip-text bg-gradient-to-r from-gradient-start to-gradient-end">Real Results</span>
           </h2>
           <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
-            Don't just take our word for it. Hear directly from students who have transformed their careers and lives with our masterclass.
+            Don&apos;t just take our word for it. Hear directly from students who have transformed their careers and lives with our masterclass.
           </p>
         </motion.div>
 

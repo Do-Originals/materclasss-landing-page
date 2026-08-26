@@ -1,13 +1,6 @@
 import { SiteContentType } from "@/content/copy";
 import Image from "next/image";
-import { Briefcase, Award, Users } from "lucide-react";
 import { CheckoutButton } from "@/components/payment/CheckoutButton";
-
-const iconMap = {
-  briefcase: Briefcase,
-  award: Award,
-  users: Users,
-};
 
 export function Mentor({ content }: { content: SiteContentType }) {
   const { heading, list } = content.mentor;
