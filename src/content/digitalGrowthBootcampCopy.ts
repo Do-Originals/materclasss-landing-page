@@ -6,7 +6,7 @@ export const digitalGrowthBootcampContent = {
   },
   hero: {
     duration: "2 Days",
-    eyebrow: "Live · 31 & 1 Sep 2026 · ₹499/-",
+    eyebrow: "Live · 31 Aug & 1 Sept 2026 · ₹499/-",
     headline: "Digital Growth Bootcamp",
     subheadline: "तुमचा Business चांगला आहे... पण Online लोकांपर्यंत पोहोचतोय का?",
     cta: "Book Your Seat Now",
@@ -112,7 +112,7 @@ export const digitalGrowthBootcampContent = {
     heading: "Frequently Asked Questions",
     questions: [
       { q: "Is the bootcamp live or recorded?", a: "The bootcamp consists of fully interactive LIVE sessions, ensuring you get real-time guidance and can ask questions on the spot." },
-      { q: "What is the schedule?", a: "The bootcamp is scheduled for 31 & 1 Sep 2026, Evening 8 to 9 PM." },
+      { q: "What is the schedule?", a: "The bootcamp is scheduled for 31 Aug & 1 Sept 2026, Evening 8 to 9 PM." },
       { q: "Who can attend this bootcamp?", a: "This is perfectly designed for Small Business Owners, Entrepreneurs, Freelancers & Professionals." },
       { q: "Do I get a certificate?", a: "Yes, you will receive a Certificate of Completion." },
       { q: "How can I contact for more info?", a: "You can call us at 98679 04334 or visit www.dooriginals.in." },
