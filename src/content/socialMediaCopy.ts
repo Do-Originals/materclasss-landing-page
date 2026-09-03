@@ -1,12 +1,12 @@
 export const socialMediaContent = {
   course: {
     name: "Social Media Growth Masterclass",
-    price: 99,
-    showPriceInCta: false
+    price: 299,
+    showPriceInCta: true
   },
   hero: {
-    duration: "2 Hours Only",
-    eyebrow: "Live · 2 Hours Only · ₹99/-",
+    duration: "2 Days",
+    eyebrow: "Live · 2 Days · ₹299/-",
     headline: "Social Media Growth Masterclass",
     subheadline: "Learn how to build, manage, and scale brands on social media",
     cta: "Book Your Seat",
@@ -31,13 +31,12 @@ export const socialMediaContent = {
       { id: 1, title: "Introduction to Social Media Management & Branding" },
       { id: 2, title: "Platform Specific Strategies (Instagram)" },
       { id: 3, title: "Content Creation & Curation Techniques" },
-      { id: 4, title: "Graphic Design & Video Editing Basics for SMM" },
+      { id: 4, title: "Graphic Design Basics for SMM" },
       { id: 5, title: "Copywriting & Engaging Captions" },
       { id: 6, title: "Community Management & Engagement Strategies" },
       { id: 7, title: "Analytics, Insights & Reporting" },
-      { id: 8, title: "Social Media Tools (Scheduling, Analytics)" },
-      { id: 9, title: "Building Your Portfolio & Finding Clients" },
-      { id: 10, title: "Live Capstone Project & Doubt Clearing" },
+      { id: 8, title: "Social Media Tools (Scheduling & Management)" },
+      { id: 9, title: "Live Capstone Project & Doubt Clearing" },
     ],
   },
   audience: {
@@ -114,7 +113,7 @@ export const socialMediaContent = {
   faq: {
     heading: "Frequently Asked Questions",
     questions: [
-      { q: "Is the course live or recorded?", a: "The course consists of 3 fully interactive LIVE days, ensuring you get real-time guidance and can ask questions on the spot." },
+      { q: "Is the course live or recorded?", a: "The course consists of 2 fully interactive LIVE days, ensuring you get real-time guidance and can ask questions on the spot." },
       { q: "What is the schedule?", a: "Sessions are conducted on weekends (Saturday & Sunday) during evening hours so that working professionals and students can easily attend." },
       { q: "Is there a refund policy?", a: "We focus completely on delivering value. If you attend the first two sessions and don't find it valuable, we offer a no-questions-asked 100% refund." },
       { q: "Is this beginner-friendly?", a: "Absolutely! We start from the absolute basics and scale up to advanced strategies, making it perfect for both beginners and intermediate marketers." },
