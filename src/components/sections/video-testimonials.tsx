@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import { useState, useRef } from "react";
 
 const videos = [
-  "https://res.cloudinary.com/ld9snrnx/video/upload/v1784553410/new_page_1_wighaw.mp4",
-  "https://res.cloudinary.com/ld9snrnx/video/upload/v1784553405/new_page_2_cbwiwh.mp4",
-  "https://res.cloudinary.com/ld9snrnx/video/upload/v1784553404/new_page_3_ydxjgc.mp4"
+  "https://res.cloudinary.com/akjttfwt/video/upload/v1797434356/AQPb55dZhhU7-iFUfVPmYAOB7vLsJias3ZwjIBSMbTFeGPaRBUR6U7t_y1Zsn2MkK9mNOv3Js85pPn0PLMmoE4rv43747-lLiSkKXtI_cx7amy.mp4",
+  "https://res.cloudinary.com/akjttfwt/video/upload/v1797434356/AQOWakIkt5YSyoFoVMgwZOW_OvL12F2wOXD7R6hFMGZRw7LmFbT3FuO51mXkgcYjh1fdq3IFgIt-9ZgNMrigCUeA6Fv1dB7tk5zlzlw_zcenzp.mp4",
+  "https://res.cloudinary.com/akjttfwt/video/upload/v1797434358/AQO_PjNjRxXZ-uK1hDVt-VZ7NyBQKKj1N5cC4lRVjALCSrODLbCrVWo7HjLujjh69gUQFsLUPP2Pl1FcmOZ-24_5jNnjBEYebZ43gXzeHA_aaduei.mp4"
 ];
 
 function VideoCard({ src, index }: { src: string; index: number }) {
