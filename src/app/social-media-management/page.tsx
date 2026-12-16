@@ -8,6 +8,7 @@ import { Mentor } from "@/components/sections/mentor";
 import { Certificate } from "@/components/sections/certificate";
 import { Faq } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
+import { AutoRegistrationPopup } from "@/components/payment/AutoRegistrationPopup";
 import { socialMediaContent } from "@/content/socialMediaCopy";
 
 import { Metadata } from "next";
@@ -40,6 +41,7 @@ export default function SocialMediaManagementPage() {
       <Certificate content={socialMediaContent} />
       <Faq content={socialMediaContent} />
       <FinalCta content={socialMediaContent} />
+      <AutoRegistrationPopup course={socialMediaContent.course} />
     </main>
   );
 }

@@ -8,6 +8,7 @@ import { Mentor } from "@/components/sections/mentor";
 import { Certificate } from "@/components/sections/certificate";
 import { Faq } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
+import { AutoRegistrationPopup } from "@/components/payment/AutoRegistrationPopup";
 import { siteContent } from "@/content/copy";
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
       <Certificate content={siteContent} />
       <Faq content={siteContent} />
       <FinalCta content={siteContent} />
+      <AutoRegistrationPopup course={siteContent.course} />
     </main>
   );
 }

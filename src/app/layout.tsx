@@ -11,7 +11,7 @@ const hind = Hind({
 
 export const metadata: Metadata = {
   title: "Digital Marketing Master Class",
-  description: "Live 10-session digital marketing master class.",
+  description: "Live 1-day digital marketing master class webinar.",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

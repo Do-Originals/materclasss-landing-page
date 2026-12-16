@@ -8,6 +8,7 @@ import { Mentor } from "@/components/sections/mentor";
 import { Certificate } from "@/components/sections/certificate";
 import { Faq } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
+import { AutoRegistrationPopup } from "@/components/payment/AutoRegistrationPopup";
 import { digitalGrowthBootcampContent } from "@/content/digitalGrowthBootcampCopy";
 
 import { Metadata } from "next";
@@ -40,6 +41,10 @@ export default function DigitalGrowthBootcampPage() {
       <Certificate content={digitalGrowthBootcampContent} />
       <Faq content={digitalGrowthBootcampContent} />
       <FinalCta content={digitalGrowthBootcampContent} />
+      <AutoRegistrationPopup
+        course={digitalGrowthBootcampContent.course}
+        badgeText="Live Bootcamp · Limited Seats"
+      />
     </main>
   );
 }

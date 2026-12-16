@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Script from "next/script";
 import { CheckCircle2, X } from "lucide-react";
@@ -18,9 +18,14 @@ type FormErrors = Partial<Record<keyof FormState, string>>;
 interface RegistrationModalProps {
   course: { name: string; price: number } | null;
   onClose: () => void;
+  badgeText?: string;
 }
 
-export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
+export const REGISTRATION_MODAL_OPEN_EVENT = "registration-modal:open";
+export const REGISTRATION_MODAL_CLOSE_EVENT = "registration-modal:close";
+export const REGISTRATION_MODAL_SUCCESS_EVENT = "registration-modal:success";
+
+export function RegistrationModal({ course, onClose, badgeText }: RegistrationModalProps) {
   const isModalOpen = !!course;
 
   const [formData, setFormData] = useState<FormState>({
@@ -36,10 +41,48 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [mounted, setMounted] = useState(false);
 
+  const isSubmittingRef = useRef(isSubmitting);
+  const onCloseRef = useRef(onClose);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    isSubmittingRef.current = isSubmitting;
+  }, [isSubmitting]);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (isModalOpen) {
+      wasOpenRef.current = true;
+      window.dispatchEvent(new CustomEvent(REGISTRATION_MODAL_OPEN_EVENT));
+
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape" && !isSubmittingRef.current) {
+          setIsSuccess(false);
+          onCloseRef.current();
+        }
+      };
+
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      window.dispatchEvent(new CustomEvent(REGISTRATION_MODAL_CLOSE_EVENT));
+    }
+  }, [isModalOpen]);
 
   if (!isModalOpen || !mounted) return null;
 
@@ -116,7 +159,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ amount: course ? course.price * 100 : 499900 }),
+        body: JSON.stringify({ amount: course ? course.price * 100 : 9900 }),
       });
 
       if (!res.ok) throw new Error("Failed to create order");
@@ -151,6 +194,11 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
             const verifyData = await verifyRes.json();
             if (verifyData.success) {
               setIsSuccess(true);
+              window.dispatchEvent(
+                new CustomEvent(REGISTRATION_MODAL_SUCCESS_EVENT, {
+                  detail: { courseName: course?.name },
+                })
+              );
             } else {
               alert("Payment verification failed.");
             }
@@ -169,7 +217,14 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
       };
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const rzp = new (window as any).Razorpay(options);
+      const RazorpayConstructor = (window as any).Razorpay;
+      if (!RazorpayConstructor) {
+        alert("Payment gateway is still loading. Please wait a moment and try again.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      const rzp = new RazorpayConstructor(options);
       
       rzp.on("payment.failed", function () {
         alert("Payment failed — no amount was deducted. Please try again.");
@@ -186,6 +241,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
   };
 
   const handleClose = () => {
+    if (isSubmitting) return;
     setIsSuccess(false);
     onClose();
   };
@@ -198,11 +254,22 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
 
   const modalContent = (
     <>
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-      <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
+      <div
+        data-registration-modal="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="registration-modal-title"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) handleClose();
+        }}
+        className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      >
         <div className="bg-[#132341] border border-white/20 rounded-2xl w-full max-w-[500px] p-6 shadow-[0_30px_60px_rgba(0,0,0,0.6)] relative overflow-y-auto max-h-[90vh] animate-in fade-in zoom-in duration-300">
-          <button 
+          <button
+            type="button"
             onClick={handleClose}
+            aria-label="Close registration modal"
             className="absolute top-4 right-4 p-1 rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X size={24} />
@@ -213,7 +280,13 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.jpg" alt="Logo" className="w-16 h-16 rounded-full object-cover shadow-[0_0_15px_rgba(230,0,122,0.3)] border border-brand-magenta/30" />
             </div>
-            <h2 className="text-2xl font-bold font-heading text-white">Complete Registration</h2>
+            {badgeText && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 mb-2 rounded-full bg-brand-magenta/15 border border-brand-magenta/40 text-brand-magenta text-xs font-semibold tracking-wide">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta animate-pulse" />
+                {badgeText}
+              </span>
+            )}
+            <h2 id="registration-modal-title" className="text-2xl font-bold font-heading text-white">Complete Registration</h2>
             <p className="text-white/70 text-sm mt-1">
               {course ? (
                 <span className="font-semibold text-white">{course.name} - ₹{course.price}</span>
@@ -245,7 +318,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
                     className={inputClass("name")} 
                     placeholder="Full Name*" 
                   />
-                  {errors.name && touched.name && <p className="text-red-400 text-xs mt-1 absolute">{errors.name}</p>}
+                  {errors.name && touched.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
                 </div>
                 <div>
                   <input 
@@ -257,11 +330,11 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
                     className={inputClass("email")} 
                     placeholder="Email Address*" 
                   />
-                  {errors.email && touched.email && <p className="text-red-400 text-xs mt-1 absolute">{errors.email}</p>}
+                  {errors.email && touched.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <input 
                     type="tel" 
@@ -272,7 +345,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
                     className={inputClass("phone")} 
                     placeholder="Phone Number*" 
                   />
-                  {errors.phone && touched.phone && <p className="text-red-400 text-xs mt-1 absolute">{errors.phone}</p>}
+                  {errors.phone && touched.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
                 </div>
                 <div>
                   <input 
@@ -287,7 +360,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
                 </div>
               </div>
               
-              <div className="pt-6">
+              <div className="pt-2">
                 <Button 
                   type="submit" 
                   disabled={isSubmitting}
@@ -305,7 +378,7 @@ export function RegistrationModal({ course, onClose }: RegistrationModalProps) {
                     <div className="flex items-center justify-center gap-2">
                       <span>Pay Now</span>
                       <div className="flex items-center gap-1.5 ml-1">
-                        <span className="text-lg font-bold">₹{course ? course.price : 4999}</span>
+                        <span className="text-lg font-bold">₹{course ? course.price : 99}</span>
                       </div>
                     </div>
                   )}

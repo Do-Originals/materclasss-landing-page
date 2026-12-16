@@ -9,8 +9,8 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     
-    const ALLOWED_PRICES = [499900, 99900, 49900, 29900, 9900];
-    let amount = 499900;
+    const ALLOWED_PRICES = [99900, 49900, 29900, 9900];
+    let amount = 9900;
     
     if (body.amount) {
       const requestedAmount = parseInt(body.amount, 10);

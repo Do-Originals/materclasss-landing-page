@@ -10,23 +10,85 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function Syllabus({ content }: { content: SiteContentType }) {
   const containerRef = useRef<HTMLElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
-      gsap.to(lineRef.current, {
-        scaleY: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top center",
-          end: "bottom center",
-          scrub: true,
+      if (lineRef.current && timelineRef.current) {
+        gsap.to(lineRef.current, {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: timelineRef.current,
+            start: "top 75%",
+            end: "bottom 75%",
+            scrub: 0.4,
+          },
+        });
+      }
+
+      const items = gsap.utils.toArray<HTMLElement>("[data-timeline-item]");
+
+      mm.add(
+        {
+          isDesktop: "(min-width: 768px)",
+          isMobile: "(max-width: 767px)",
         },
-      });
+        (context) => {
+          const isDesktop = Boolean(context.conditions?.isDesktop);
+
+          items.forEach((item, idx) => {
+            const card = item.querySelector<HTMLElement>("[data-timeline-card]");
+            const node = item.querySelector<HTMLElement>("[data-timeline-node]");
+
+            if (node) {
+              gsap.fromTo(
+                node,
+                { scale: 0.65, opacity: 0 },
+                {
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.45,
+                  ease: "back.out(1.7)",
+                  scrollTrigger: {
+                    trigger: item,
+                    start: "top 85%",
+                    once: true,
+                  },
+                }
+              );
+            }
+
+            if (card) {
+              const fromVars = isDesktop
+                ? { opacity: 0, x: idx % 2 === 0 ? 36 : -36, y: 12 }
+                : { opacity: 0, y: 24 };
+
+              gsap.fromTo(card, fromVars, {
+                opacity: 1,
+                x: 0,
+                y: 0,
+                duration: 0.6,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: item,
+                  start: "top 85%",
+                  once: true,
+                },
+              });
+            }
+          });
+        }
+      );
     }, containerRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      mm.revert();
+    };
   }, []);
 
   return (
@@ -43,7 +105,7 @@ export function Syllabus({ content }: { content: SiteContentType }) {
           <div className="mt-4 w-32 h-1.5 bg-gradient-to-r from-gradient-start to-gradient-end mx-auto rounded-full opacity-80" />
         </div>
 
-        <div className="relative">
+        <div ref={timelineRef} className="relative">
           {/* Background Line */}
           <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-1 bg-white/10 -translate-x-1/2 rounded-full" />
           
@@ -55,17 +117,26 @@ export function Syllabus({ content }: { content: SiteContentType }) {
 
           <div className="space-y-8">
             {content.syllabus.sessions.map((session, idx) => (
-              <div key={session.id} className={`relative flex items-center gap-6 md:justify-between group ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                
+              <div
+                key={session.id}
+                data-timeline-item
+                className={`relative flex items-center gap-6 md:justify-between group ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
+              >
                 {/* Center Node */}
-                <div className="absolute left-6 md:left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10">
+                <div
+                  data-timeline-node
+                  className="absolute left-6 md:left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10"
+                >
                   <div className="w-10 h-10 bg-surface-dark border-2 border-brand-magenta rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(230,0,122,0.4)] transition-all duration-300 group-hover:scale-125 group-hover:shadow-[0_0_25px_rgba(230,0,122,0.8)] group-hover:bg-brand-magenta/20">
                     <span className="text-sm font-bold text-white drop-shadow-md">{session.id}</span>
                   </div>
                 </div>
 
                 {/* Content Card */}
-                <div className="ml-16 md:ml-0 md:w-[calc(50%-4rem)] glass-card-dark rounded-2xl p-6 hover:-translate-y-1 hover:border-brand-magenta/30 hover:shadow-[0_20px_40px_rgba(230,0,122,0.15)] transition-all duration-300 w-full relative">
+                <div
+                  data-timeline-card
+                  className="ml-16 md:ml-0 md:w-[calc(50%-4rem)] glass-card-dark rounded-2xl p-6 hover:-translate-y-1 hover:border-brand-magenta/30 hover:shadow-[0_20px_40px_rgba(230,0,122,0.15)] transition-all duration-300 w-full relative"
+                >
                   <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl pointer-events-none" />
                   <p className="font-medium text-white/90 text-lg relative z-10">{session.title}</p>
                 </div>

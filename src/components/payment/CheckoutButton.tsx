@@ -13,7 +13,7 @@ interface CheckoutButtonProps {
 export function CheckoutButton({ 
   className = "", 
   text = "Register Now",
-  course = { name: "Digital Marketing Master Class", price: 4999 }
+  course = { name: "Digital Marketing Master Class", price: 99 }
 }: CheckoutButtonProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 

@@ -10,12 +10,12 @@ export type SiteContentType = typeof siteContent & {
 export const siteContent = {
   course: {
     name: "Digital Marketing Master Class",
-    price: 4999,
+    price: 99,
     showPriceInCta: true
   },
   hero: {
-    duration: "10 Sessions",
-    eyebrow: "Live · 10 Sessions · ₹4999/-",
+    duration: "1 Day",
+    eyebrow: "Live · 1 Day · ₹99/-",
     headline: "Digital Marketing Master Class",
     subheadline: "तुमच्या करिअरला फक्त दिशाच नाही तर वेग द्या",
     cta: "Book Your Seat",
@@ -35,18 +35,15 @@ export const siteContent = {
     text: "कॉलेज व नोकरी करता करता Extra इन्कम मिळवण्यासाठी आताच Register करा. कोणत्याही वयामध्ये करिअरची संधी... कोणताही मोठा निर्णय घेण्याआधी स्वतःला समजून घेण्याची संधी तुम्हाला याठिकाणी मिळते. Personal Development आणि नव्या पिढी सोबत काम करण्याची संधी तसेच Live Projects वर Real World Experience कोर्स चालू असतानाच तुम्हाला याठिकाणी मिळतील",
   },
   syllabus: {
-    heading: "What you will get\nया 10 sessions मधून काय?",
+    heading: "What you will get\nया 1-Day Webinar मधून काय?",
     sessions: [
-      { id: 1, title: "Digital Marketing Fundamentals & Mindset" },
+      { id: 1, title: "Digital Marketing Fundamentals & Career Opportunities" },
       { id: 2, title: "Social Media Organic Growth & Content Strategy" },
-      { id: 3, title: "Facebook & Instagram Ads Mastery" },
-      { id: 4, title: "Google Ads & Search Engine Marketing (SEM)" },
-      { id: 5, title: "SEO (Search Engine Optimization) Deep Dive" },
-      { id: 6, title: "Email Marketing & Automation" },
-      { id: 7, title: "Copywriting & Landing Page Optimization" },
-      { id: 8, title: "Analytics & Performance Tracking" },
-      { id: 9, title: "Freelancing & Client Acquisition" },
-      { id: 10, title: "Live Capstone Project & Doubt Clearing" },
+      { id: 3, title: "Meta (Facebook & Instagram) & Google Ads Blueprint" },
+      { id: 4, title: "SEO & AI Tools for Practical Marketing Workflows" },
+      { id: 5, title: "Copywriting, Landing Pages & Analytics Basics" },
+      { id: 6, title: "Freelancing, Internships & Client Acquisition Roadmap" },
+      { id: 7, title: "Live Q&A, Step-by-Step Action Plan & Certification" },
     ],
   },
   audience: {
@@ -123,12 +120,13 @@ export const siteContent = {
   faq: {
     heading: "Frequently Asked Questions",
     questions: [
-      { q: "Is the course live or recorded?", a: "The course consists of 10 fully interactive LIVE sessions, ensuring you get real-time guidance and can ask questions on the spot." },
-      { q: "What is the schedule?", a: "Sessions are conducted on weekends (Saturday & Sunday) during evening hours so that working professionals and students can easily attend." },
-      { q: "Is there a refund policy?", a: "We focus completely on delivering value. If you attend the first two sessions and don't find it valuable, we offer a no-questions-asked 100% refund." },
-      { q: "Is this beginner-friendly?", a: "Absolutely! We start from the absolute basics and scale up to advanced strategies, making it perfect for both beginners and intermediate marketers." },
-      { q: "Do I get a certificate?", a: "Yes, you will receive an industry-recognized completion certificate after submitting your final capstone project." },
-      { q: "Do I need any paid software?", a: "No. We focus on teaching you the core concepts using free or freemium tools. Any paid software mentioned is purely optional." },
+      { q: "Is the webinar live or recorded?", a: "This is a 100% LIVE, interactive 1-day webinar. You will get real-time guidance from the mentors and can ask your questions directly during the session." },
+      { q: "When is the webinar scheduled?", a: "The webinar will be live on 26th December 2026 during evening hours so that working professionals and college students can easily attend." },
+      { q: "Who is this webinar for?", a: "It is designed for college students, working professionals looking to upskill or build a side income, and aspiring freelancers who want to learn practical digital marketing skills." },
+      { q: "Is this webinar beginner-friendly?", a: "Yes, absolutely! We start from the core fundamentals and walk through practical, real-world strategies including AI tools, social media growth, ads, and freelancing—no prior marketing background required." },
+      { q: "Do I get a certificate?", a: "Yes. After attending and completing the 1-day live webinar, you will receive a completion certificate issued by Do Originals." },
+      { q: "How will I receive the webinar joining link?", a: "Once you complete your ₹99 registration, our team will contact you on your registered phone number and email with the confirmation and live joining details." },
+      { q: "Do I need any paid software or special setup?", a: "No paid software is required. We demonstrate concepts using free and accessible tools—you only need a laptop or smartphone with a stable internet connection." },
     ],
   },
   finalCta: {
