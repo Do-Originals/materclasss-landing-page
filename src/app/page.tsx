@@ -9,6 +9,7 @@ import { Certificate } from "@/components/sections/certificate";
 import { Faq } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AutoRegistrationPopup } from "@/components/payment/AutoRegistrationPopup";
+import { WhatsAppFloatingButton } from "@/components/support/WhatsAppFloatingButton";
 import { siteContent } from "@/content/copy";
 
 export default function Home() {
@@ -25,6 +26,10 @@ export default function Home() {
       <Faq content={siteContent} />
       <FinalCta content={siteContent} />
       <AutoRegistrationPopup course={siteContent.course} />
+      <WhatsAppFloatingButton
+        phoneNumber="919867904334"
+        course={siteContent.course}
+      />
     </main>
   );
 }

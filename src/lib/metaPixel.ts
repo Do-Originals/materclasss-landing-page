@@ -12,7 +12,8 @@ export type MetaStandardEvent =
   | "ViewContent"
   | "InitiateCheckout"
   | "Lead"
-  | "Purchase";
+  | "Purchase"
+  | "Contact";
 
 export type MetaEventParams = {
   content_name?: string;

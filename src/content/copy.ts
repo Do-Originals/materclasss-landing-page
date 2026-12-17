@@ -14,8 +14,8 @@ export const siteContent = {
     showPriceInCta: true
   },
   hero: {
-    duration: "1 Day",
-    eyebrow: "Live · 1 Day · ₹99/-",
+    duration: "1.30 hrs",
+    eyebrow: "Live · 1.30 hrs · ₹99/-",
     headline: "Digital Marketing Master Class",
     subheadline: "तुमच्या करिअरला फक्त दिशाच नाही तर वेग द्या",
     cta: "Book Your Seat",
@@ -121,12 +121,13 @@ export const siteContent = {
     heading: "Frequently Asked Questions",
     questions: [
       { q: "Is the webinar live or recorded?", a: "This is a 100% LIVE, interactive 1-day webinar. You will get real-time guidance from the mentors and can ask your questions directly during the session." },
-      { q: "When is the webinar scheduled?", a: "The webinar will be live on 26th December 2026 during evening hours so that working professionals and college students can easily attend." },
+      { q: "When is the webinar scheduled?", a: "The webinar will be live on 26th December 2026 (1.30 hrs session) during evening hours so that working professionals and college students can easily attend." },
       { q: "Who is this webinar for?", a: "It is designed for college students, working professionals looking to upskill or build a side income, and aspiring freelancers who want to learn practical digital marketing skills." },
       { q: "Is this webinar beginner-friendly?", a: "Yes, absolutely! We start from the core fundamentals and walk through practical, real-world strategies including AI tools, social media growth, ads, and freelancing—no prior marketing background required." },
       { q: "Do I get a certificate?", a: "Yes. After attending and completing the 1-day live webinar, you will receive a completion certificate issued by Do Originals." },
       { q: "How will I receive the webinar joining link?", a: "Once you complete your ₹99 registration, our team will contact you on your registered phone number and email with the confirmation and live joining details." },
       { q: "Do I need any paid software or special setup?", a: "No paid software is required. We demonstrate concepts using free and accessible tools—you only need a laptop or smartphone with a stable internet connection." },
+      { q: "How can I contact support if I have questions?", a: "You can message us on WhatsApp or call us at +91 98679 04334 for any queries about the webinar or registration." },
     ],
   },
   finalCta: {
