@@ -6,6 +6,7 @@ import Script from "next/script";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 type FormState = {
   name: string;
@@ -162,32 +163,62 @@ export function RegistrationModal({ course, onClose, badgeText }: RegistrationMo
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateAll()) return;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const RazorpayConstructor = (window as any).Razorpay;
+    if (!RazorpayConstructor) {
+      alert("Payment gateway is still loading. Please wait a moment and try again.");
+      return;
+    }
+
     setIsSubmitting(true);
-    
+
     try {
+      const activeCourse =
+        course ?? renderedCourse ?? { name: "Digital Marketing Master Class", price: 99 };
+
       const res = await fetch("/api/create-order", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ amount: course ? course.price * 100 : 9900 }),
+        body: JSON.stringify({
+          amount: activeCourse.price * 100,
+          course: activeCourse.name,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.replace(/[-()\s]/g, ""),
+          reference: formData.reference.trim(),
+        }),
       });
 
       if (!res.ok) throw new Error("Failed to create order");
 
       const data = await res.json();
 
+      trackMetaEvent(
+        "Lead",
+        {
+          content_name: activeCourse.name,
+          content_type: "product",
+          value: activeCourse.price,
+          currency: "INR",
+          order_id: data.order_id,
+        },
+        { eventID: data.order_id ? `lead_${data.order_id}` : undefined }
+      );
+
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || data.key_id,
         amount: data.amount,
         currency: data.currency,
         name: "DoCourseOnline",
-        description: course ? `${course.name} Registration` : "Course Registration",
+        description: `${activeCourse.name} Registration`,
         order_id: data.order_id,
         prefill: {
-          name: formData.name,
-          email: formData.email,
-          contact: formData.phone,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          contact: formData.phone.replace(/[-()\s]/g, ""),
         },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         handler: async function (response: any) {
@@ -203,11 +234,23 @@ export function RegistrationModal({ course, onClose, badgeText }: RegistrationMo
             });
 
             const verifyData = await verifyRes.json();
-            if (verifyData.success) {
+            if (verifyRes.ok && verifyData.success) {
+              trackMetaEvent(
+                "Purchase",
+                {
+                  content_name: activeCourse.name,
+                  content_type: "product",
+                  num_items: 1,
+                  value: activeCourse.price,
+                  currency: "INR",
+                  order_id: response.razorpay_order_id,
+                },
+                { eventID: response.razorpay_payment_id }
+              );
               setIsSuccess(true);
               window.dispatchEvent(
                 new CustomEvent(REGISTRATION_MODAL_SUCCESS_EVENT, {
-                  detail: { courseName: course?.name },
+                  detail: { courseName: activeCourse.name },
                 })
               );
             } else {
@@ -226,14 +269,6 @@ export function RegistrationModal({ course, onClose, badgeText }: RegistrationMo
         },
         theme: { color: "#E6007A" },
       };
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const RazorpayConstructor = (window as any).Razorpay;
-      if (!RazorpayConstructor) {
-        alert("Payment gateway is still loading. Please wait a moment and try again.");
-        setIsSubmitting(false);
-        return;
-      }
 
       const rzp = new RazorpayConstructor(options);
       
@@ -265,9 +300,7 @@ export function RegistrationModal({ course, onClose, badgeText }: RegistrationMo
 
   const modalContent = (
     <>
-      {(isModalOpen || renderedCourse) && (
-        <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
-      )}
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <AnimatePresence>
         {isModalOpen && (
           <motion.div

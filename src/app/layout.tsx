@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Hind } from "next/font/google";
 import Script from "next/script";
+import { MetaPixelTracker } from "@/components/analytics/MetaPixelTracker";
+import { META_PIXEL_ID } from "@/lib/metaPixel";
 import "./globals.css";
 
 const hind = Hind({
@@ -43,7 +45,7 @@ export default function RootLayout({
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1263526262482187');
+            fbq('init', '${META_PIXEL_ID}');
             fbq('track', 'PageView');
           `}
         </Script>
@@ -53,10 +55,11 @@ export default function RootLayout({
             height="1"
             width="1"
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=1263526262482187&ev=PageView&noscript=1"
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
             alt=""
           />
         </noscript>
+        <MetaPixelTracker />
         {children}
       </body>
     </html>

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { SiteContentType } from "@/content/copy";
 import { Button } from "@/components/ui/button";
 import { RegistrationModal } from "@/components/payment/RegistrationModal";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { Clock, Monitor, IndianRupee } from "lucide-react";
 
 export function Hero({ content }: { content: SiteContentType }) {
@@ -13,6 +14,19 @@ export function Hero({ content }: { content: SiteContentType }) {
   const backgroundRef = useRef<HTMLDivElement>(null);
 
   const [selectedCourse, setSelectedCourse] = useState<{name: string, price: number} | null>(null);
+  const trackedCourseRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (trackedCourseRef.current === content.course.name) return;
+    trackedCourseRef.current = content.course.name;
+
+    trackMetaEvent("ViewContent", {
+      content_name: content.course.name,
+      content_type: "product",
+      value: content.course.price,
+      currency: "INR",
+    });
+  }, [content.course.name, content.course.price]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -125,7 +139,16 @@ export function Hero({ content }: { content: SiteContentType }) {
           {/* CTA */}
           <div className="pt-4">
             <Button 
-              onClick={() => setSelectedCourse({name: content.course.name, price: content.course.price})}
+              onClick={() => {
+                trackMetaEvent("InitiateCheckout", {
+                  content_name: content.course.name,
+                  content_type: "product",
+                  num_items: 1,
+                  value: content.course.price,
+                  currency: "INR",
+                });
+                setSelectedCourse({ name: content.course.name, price: content.course.price });
+              }}
               className="group relative h-14 sm:h-16 px-10 sm:px-12 text-base sm:text-lg font-medium bg-white text-black hover:bg-white/90 rounded-full transition-all hover:scale-105 active:scale-95 border-0 shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_60px_rgba(255,255,255,0.2)]"
             >
               <span className="relative z-10 flex items-center gap-2">

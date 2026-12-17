@@ -8,7 +8,14 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
 
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    if (
+      typeof razorpay_order_id !== "string" ||
+      typeof razorpay_payment_id !== "string" ||
+      typeof razorpay_signature !== "string" ||
+      !razorpay_order_id ||
+      !razorpay_payment_id ||
+      !razorpay_signature
+    ) {
       return NextResponse.json(
         { success: false, error: "Missing required fields" },
         { status: 400 }
@@ -29,10 +36,12 @@ export async function POST(req: NextRequest) {
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
       .digest("hex");
 
-    const isAuthentic = crypto.timingSafeEqual(
-      Buffer.from(generated_signature),
-      Buffer.from(razorpay_signature)
-    );
+    const expectedBuffer = Buffer.from(generated_signature, "utf8");
+    const receivedBuffer = Buffer.from(razorpay_signature, "utf8");
+
+    const isAuthentic =
+      expectedBuffer.length === receivedBuffer.length &&
+      crypto.timingSafeEqual(expectedBuffer, receivedBuffer);
 
     if (isAuthentic) {
       return NextResponse.json({ success: true }, { status: 200 });
